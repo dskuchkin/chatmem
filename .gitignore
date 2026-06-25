@@ -1,0 +1,35 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.js
+
+# next.js
+/.next/
+/out/
+
+# production build
+/build
+
+# remotion
+/out
+.remotion
+
+# generated media (keep folder, ignore files)
+/public/generated/*
+!/public/generated/.gitkeep
+/public/avatars/*
+!/public/avatars/.gitkeep
+
+# misc
+.DS_Store
+*.pem
+*.log
+npm-debug.log*
+
+# env
+.env
+.env*.local
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
