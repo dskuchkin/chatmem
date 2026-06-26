@@ -2,6 +2,7 @@ import React from "react";
 import { AbsoluteFill, Audio, Sequence } from "remotion";
 import { ChatVideoProps } from "../lib/types";
 import { THEMES } from "./theme";
+import { doodleBackground } from "./wallpaper";
 import { ChatHeader } from "./components/ChatHeader";
 import { MessageBubble } from "./components/MessageBubble";
 import { TypingIndicator } from "./components/TypingIndicator";
@@ -29,6 +30,14 @@ export const ChatVideo: React.FC<ChatVideoProps> = ({
         flexDirection: "column",
       }}
     >
+      {/* Telegram-style doodle wallpaper */}
+      <AbsoluteFill
+        style={{
+          backgroundImage: doodleBackground(t.doodleColor, t.doodleOpacity),
+          backgroundRepeat: "repeat",
+        }}
+      />
+
       <ChatHeader
         name={header.name}
         subtitle={header.subtitle}
@@ -44,21 +53,28 @@ export const ChatVideo: React.FC<ChatVideoProps> = ({
           display: "flex",
           flexDirection: "column",
           justifyContent: "flex-end",
-          padding: "0 30px 40px 30px",
+          padding: "0 26px 36px 26px",
           overflow: "hidden",
         }}
       >
-        {items.map((item, i) => (
-          <Sequence key={`msg-${item.id}`} from={item.fromFrame} layout="none">
-            <MessageBubble
-              side={item.side}
-              text={item.text}
-              time={formatTime(i)}
-              theme={t}
-              appearMs={appearMs}
-            />
-          </Sequence>
-        ))}
+        {items.map((item, i) => {
+          const isFirstInGroup = i === 0 || items[i - 1].side !== item.side;
+          const isLastInGroup =
+            i === items.length - 1 || items[i + 1].side !== item.side;
+          return (
+            <Sequence key={`msg-${item.id}`} from={item.fromFrame} layout="none">
+              <MessageBubble
+                side={item.side}
+                text={item.text}
+                time={formatTime(i)}
+                theme={t}
+                appearMs={appearMs}
+                isFirstInGroup={isFirstInGroup}
+                isLastInGroup={isLastInGroup}
+              />
+            </Sequence>
+          );
+        })}
 
         {items.map((item) =>
           item.typingFromFrame !== null ? (
