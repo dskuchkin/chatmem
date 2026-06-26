@@ -1,4 +1,4 @@
-export type TtsProviderName = "mock" | "fakeyou";
+export type TtsProviderName = "mock" | "fishaudio";
 
 export interface Voice {
   /** Stable id used in the project / UI. */
@@ -7,15 +7,18 @@ export interface Voice {
   emoji: string;
   provider: TtsProviderName;
   /**
-   * Provider model token (FakeYou `TM:...`). If null, the provider resolves the
-   * model at runtime by searching the live catalog for `searchName` — handy so
-   * we never hardcode a token that might go stale.
+   * Provider voice/model id. For Fish Audio this is the `reference_id`
+   * (the hex id from a `fish.audio/m/<id>` URL). If null, the provider uses its
+   * built-in default voice.
    */
   token: string | null;
-  /** Used to resolve a model by name when `token` is null. */
+  /** Human-readable model name (documentation / live-search fallback). */
   searchName?: string;
   lang: "ru" | "en";
-  /** When true, Cyrillic input is transliterated to Latin before synthesis. */
+  /**
+   * Legacy flag: when true, Cyrillic input is transliterated to Latin before
+   * synthesis. Not needed for Fish Audio (its model speaks Russian natively).
+   */
   requiresLatin: boolean;
   category?: string;
 }

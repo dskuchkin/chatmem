@@ -4,7 +4,7 @@ import React, { useMemo, useState } from "react";
 import dynamic from "next/dynamic";
 import VoicePicker from "@/components/VoicePicker";
 import { Voice } from "@/lib/tts/types";
-import { FAKEYOU_VOICES, MOCK_VOICES } from "@/lib/tts/voices";
+import { FISHAUDIO_VOICES, MOCK_VOICES } from "@/lib/tts/voices";
 import {
   ChatProject,
   ChatTheme,
@@ -23,8 +23,8 @@ const uid = () => Math.random().toString(36).slice(2, 9);
 const findOr = (list: Voice[], id: string, fallback: Voice) =>
   list.find((v) => v.id === id) || fallback;
 
-const defaultRight = findOr(FAKEYOU_VOICES, "fy-spongebob", MOCK_VOICES[0]);
-const defaultLeft = findOr(FAKEYOU_VOICES, "fy-illidan", MOCK_VOICES[1]);
+const defaultRight = findOr(FISHAUDIO_VOICES, "fish-spongebob", MOCK_VOICES[0]);
+const defaultLeft = findOr(FISHAUDIO_VOICES, "fish-demon-king", MOCK_VOICES[1]);
 
 const initialMessages: Message[] = [
   { id: uid(), side: "left", text: "Ты где? Я тебя жду уже час 😤" },
@@ -270,8 +270,8 @@ export default function Home() {
               </div>
             )}
             <p className="hint">
-              Генерация озвучивает каждое сообщение и рендерит вертикальное видео. На бесплатной
-              очереди FakeYou это может занять время.
+              Генерация озвучивает каждое сообщение и рендерит вертикальное видео. Это
+              может занять время.
             </p>
           </div>
         </div>

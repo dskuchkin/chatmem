@@ -2,8 +2,8 @@ import { ChatProject, VoicedMessage } from "./types";
 import { getTtsProvider } from "./tts";
 
 /**
- * Synthesize every message in a project. Runs sequentially on purpose — the
- * FakeYou free queue does not love bursts of parallel jobs.
+ * Synthesize every message in a project. Runs sequentially on purpose — keeps
+ * us well within the TTS provider's rate limits and preserves message order.
  */
 export async function synthesizeProject(
   project: ChatProject,

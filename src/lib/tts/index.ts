@@ -1,4 +1,4 @@
-import { FakeYouTtsProvider } from "./fakeyou";
+import { FishAudioTtsProvider } from "./fishaudio";
 import { MockTtsProvider } from "./mock";
 import { TtsProvider } from "./types";
 
@@ -8,7 +8,7 @@ let cached: TtsProvider | null = null;
 export function getTtsProvider(): TtsProvider {
   if (cached) return cached;
   const name = (process.env.TTS_PROVIDER || "mock").toLowerCase();
-  cached = name === "fakeyou" ? new FakeYouTtsProvider() : new MockTtsProvider();
+  cached = name === "fishaudio" ? new FishAudioTtsProvider() : new MockTtsProvider();
   return cached;
 }
 
