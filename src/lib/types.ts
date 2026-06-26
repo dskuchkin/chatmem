@@ -51,6 +51,10 @@ export interface ChatProject {
   theme: ChatTheme;
   messages: Message[];
   options: ChatOptions;
+  /** Clock shown in the iOS status bar. */
+  statusTime?: string;
+  /** Unread badge next to the back chevron. */
+  unreadCount?: number;
 }
 
 /** A message after TTS has been generated for it. */
@@ -80,13 +84,16 @@ export interface ChatVideoProps {
   theme: ChatTheme;
   header: {
     name: string;
-    subtitle: string;
     avatarUrl: string | null;
     avatarColor: string;
+    statusTime: string;
+    backCount: number;
   };
   fps: number;
   appearMs: number;
   items: RenderItem[];
+  /** Frame ranges where the partner shows as "typing". */
+  typingWindows: Array<[number, number]>;
   /** Total length of the video. */
   durationInFrames: number;
   // Remotion's Composition/Player generics require props to be index-signature

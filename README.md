@@ -142,3 +142,8 @@ Remotion рендерит через headless Chromium.
   тогда запускай локально или открой доступ к хосту.
 - **Авторские права.** Голоса персонажей/знаменитостей — для личного мемного
   творчества. Учитывай правила площадок при публикации.
+- **Дизайн.** Вёрстка повторяет современный Telegram (iOS): плавающие
+  стеклянные элементы шапки, статус-бар, «печатает», поле ввода. Обои-дудлы
+  запечены из официального паттерна Telegram (`public/patterns/*.png`,
+  источник — [faraazb/telegram-doodle-wallpapers](https://github.com/faraazb/telegram-doodle-wallpapers),
+  pattern-2). Радиусы/цвета сверены с [Ajaxy/telegram-tt](https://github.com/Ajaxy/telegram-tt).

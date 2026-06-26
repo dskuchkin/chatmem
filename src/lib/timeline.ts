@@ -73,17 +73,29 @@ export function buildChatVideoProps(
 ): ChatVideoProps {
   const { items, durationInFrames } = buildTimeline(voiced, project.options);
 
+  const typingWindows = items
+    .filter((it) => it.typingFromFrame !== null)
+    .map(
+      (it) =>
+        [it.typingFromFrame as number, (it.typingFromFrame as number) + it.typingDurationFrames] as [
+          number,
+          number,
+        ],
+    );
+
   return {
     theme: project.theme,
     header: {
       name: project.left.name || "Собеседник",
-      subtitle: "в сети",
       avatarUrl: project.left.avatarUrl ?? null,
       avatarColor: project.left.avatarColor,
+      statusTime: project.statusTime || "18:37",
+      backCount: project.unreadCount ?? 12,
     },
     fps: project.options.fps,
     appearMs: project.options.appearMs,
     items,
+    typingWindows,
     durationInFrames,
   };
 }

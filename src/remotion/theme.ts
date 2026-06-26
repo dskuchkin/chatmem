@@ -1,66 +1,81 @@
 import { ChatTheme } from "../lib/types";
 
 export interface ThemeTokens {
-  appBg: string;
-  bgGradientFrom: string;
-  bgGradientTo: string;
-  /** Doodle wallpaper color + opacity (Telegram-style pattern overlay). */
-  doodleColor: string;
-  doodleOpacity: number;
-  headerBg: string;
-  headerText: string;
-  headerSubtle: string;
-  incomingBubble: string;
-  incomingText: string;
-  outgoingBubble: string;
+  /** staticFile path to the baked doodle wallpaper. */
+  wallpaper: string;
+  baseBg: string;
+  // bubbles
+  outgoingBg: string; // gradient or solid color
+  outgoingTail: string;
   outgoingText: string;
-  timeText: string;
+  incomingBg: string;
+  incomingText: string;
+  timeOut: string;
+  timeIn: string;
   tick: string;
   bubbleShadow: string;
+  // header / glass chrome
+  glassBg: string;
+  glassBorder: string;
+  headerText: string;
+  accent: string; // "печатает", back chevron, subtitle
+  statusText: string;
+  // input bar
+  inputBg: string;
+  inputText: string;
+  inputIcon: string;
 }
 
-// Colors follow Telegram Web A (Ajaxy/telegram-tt): outgoing light #EEFFDE,
-// incoming light #FFFFFF; default dark "cloud" theme blues.
+// Dark theme matches the modern Telegram iOS look with a purple bubble theme;
+// light theme is the classic Telegram cloud look.
 export const THEMES: Record<ChatTheme, ThemeTokens> = {
   dark: {
-    appBg: "#0e1621",
-    bgGradientFrom: "#0d1620",
-    bgGradientTo: "#1c2733",
-    doodleColor: "#ffffff",
-    doodleOpacity: 0.055,
-    headerBg: "#17212b",
-    headerText: "#ffffff",
-    headerSubtle: "#6ab3f3",
-    incomingBubble: "#182533",
-    incomingText: "#ffffff",
-    outgoingBubble: "#2b5278",
+    wallpaper: "patterns/doodle-dark.png",
+    baseBg: "#0a0a0d",
+    outgoingBg: "linear-gradient(160deg, #9b7bf0 0%, #7a6be8 100%)",
+    outgoingTail: "#8770ec",
     outgoingText: "#ffffff",
-    timeText: "rgba(255,255,255,0.5)",
-    tick: "#6cc3ff",
-    bubbleShadow: "0 1px 1.5px rgba(0,0,0,0.18)",
+    incomingBg: "rgba(32,28,38,0.82)",
+    incomingText: "#ffffff",
+    timeOut: "rgba(255,255,255,0.7)",
+    timeIn: "rgba(255,255,255,0.45)",
+    tick: "#dcccff",
+    bubbleShadow: "0 1px 2px rgba(0,0,0,0.28)",
+    glassBg: "rgba(26,24,31,0.55)",
+    glassBorder: "rgba(255,255,255,0.05)",
+    headerText: "#ffffff",
+    accent: "#8f9cf2",
+    statusText: "#ffffff",
+    inputBg: "rgba(26,24,31,0.6)",
+    inputText: "rgba(255,255,255,0.45)",
+    inputIcon: "rgba(255,255,255,0.55)",
   },
   light: {
-    appBg: "#d5dbdf",
-    bgGradientFrom: "#d6dee2",
-    bgGradientTo: "#c3d0c8",
-    doodleColor: "#5a6b6f",
-    doodleOpacity: 0.07,
-    headerBg: "#ffffff",
-    headerText: "#000000",
-    headerSubtle: "#3a8fd6",
-    incomingBubble: "#ffffff",
-    incomingText: "#000000",
-    outgoingBubble: "#eeffde",
-    outgoingText: "#000000",
-    timeText: "rgba(0,0,0,0.4)",
+    wallpaper: "patterns/doodle-light.png",
+    baseBg: "#dde5e0",
+    outgoingBg: "#effdde",
+    outgoingTail: "#effdde",
+    outgoingText: "#0a0a0a",
+    incomingBg: "#ffffff",
+    incomingText: "#0a0a0a",
+    timeOut: "rgba(0,0,0,0.4)",
+    timeIn: "rgba(0,0,0,0.35)",
     tick: "#4fae4e",
-    bubbleShadow: "0 1px 1.5px rgba(0,0,0,0.12)",
+    bubbleShadow: "0 1px 2px rgba(0,0,0,0.12)",
+    glassBg: "rgba(255,255,255,0.62)",
+    glassBorder: "rgba(0,0,0,0.05)",
+    headerText: "#0a0a0a",
+    accent: "#3a8fd6",
+    statusText: "#0a0a0a",
+    inputBg: "rgba(255,255,255,0.7)",
+    inputText: "rgba(0,0,0,0.4)",
+    inputIcon: "rgba(0,0,0,0.5)",
   },
 };
 
-// Telegram bubble radii: 0.9375rem (15px) / 0.375rem (6px).
-export const BUBBLE_RADIUS = 18;
-export const BUBBLE_RADIUS_SMALL = 7;
+// Telegram bubble radii (scaled up for 1080-wide canvas).
+export const BUBBLE_RADIUS = 22;
+export const BUBBLE_RADIUS_SMALL = 8;
 
 export const FONT_STACK =
   "'Helvetica Neue', Helvetica, Arial, 'Noto Sans', 'DejaVu Sans', 'Segoe UI', system-ui, sans-serif";

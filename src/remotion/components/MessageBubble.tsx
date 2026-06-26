@@ -23,7 +23,7 @@ export const MessageBubble: React.FC<Props> = ({
   side,
   text,
   time,
-  theme,
+  theme: t,
   appearMs,
   isFirstInGroup,
   isLastInGroup,
@@ -43,15 +43,15 @@ export const MessageBubble: React.FC<Props> = ({
   const translateY = (1 - progress) * 22;
 
   const isLeft = side === "left";
-  const bubbleBg = isLeft ? theme.incomingBubble : theme.outgoingBubble;
-  const textColor = isLeft ? theme.incomingText : theme.outgoingText;
+  const bubbleBg = isLeft ? t.incomingBg : t.outgoingBg;
+  const textColor = isLeft ? t.incomingText : t.outgoingText;
+  const timeColor = isLeft ? t.timeIn : t.timeOut;
+  const tailColor = isLeft ? t.incomingBg : t.outgoingTail;
 
-  // Telegram-style grouping: the tail side keeps a tight corner except at the
-  // group's outer top/bottom; the far side is always fully rounded.
   const R = BUBBLE_RADIUS;
   const r = BUBBLE_RADIUS_SMALL;
   const tailTop = isFirstInGroup ? R : r;
-  const tailBottom = isLastInGroup ? 0 : r;
+  const tailBottom = isLastInGroup ? r : r;
 
   const radius = isLeft
     ? { borderTopLeftRadius: tailTop, borderBottomLeftRadius: tailBottom, borderTopRightRadius: R, borderBottomRightRadius: R }
@@ -71,33 +71,33 @@ export const MessageBubble: React.FC<Props> = ({
       <div
         style={{
           position: "relative",
-          maxWidth: "78%",
+          maxWidth: "80%",
           background: bubbleBg,
           color: textColor,
           fontFamily: FONT_STACK,
           fontSize: 40,
-          lineHeight: 1.32,
-          padding: "18px 24px 14px 24px",
+          lineHeight: 1.3,
+          padding: "16px 22px 14px 22px",
           ...radius,
-          boxShadow: theme.bubbleShadow,
+          boxShadow: t.bubbleShadow,
           wordBreak: "break-word",
         }}
       >
-        {isLastInGroup && <MessageAppendix side={side} color={bubbleBg} />}
+        {isLastInGroup && <MessageAppendix side={side} color={tailColor} />}
         <span>{text}</span>
         <span
           style={{
             float: "right",
-            marginLeft: 18,
+            marginLeft: 16,
             fontSize: 25,
-            color: theme.timeText,
+            color: timeColor,
             whiteSpace: "nowrap",
             position: "relative",
             top: 14,
           }}
         >
           {time}
-          {!isLeft && <span style={{ color: theme.tick, marginLeft: 7 }}>✓✓</span>}
+          {!isLeft && <span style={{ color: t.tick, marginLeft: 7 }}>✓✓</span>}
         </span>
       </div>
     </div>

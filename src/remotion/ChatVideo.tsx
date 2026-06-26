@@ -1,14 +1,13 @@
 import React from "react";
-import { AbsoluteFill, Audio, Sequence } from "remotion";
+import { AbsoluteFill, Audio, Sequence, staticFile } from "remotion";
 import { ChatVideoProps } from "../lib/types";
 import { THEMES } from "./theme";
-import { doodleBackground } from "./wallpaper";
 import { ChatHeader } from "./components/ChatHeader";
 import { MessageBubble } from "./components/MessageBubble";
-import { TypingIndicator } from "./components/TypingIndicator";
+import { InputBar } from "./components/InputBar";
 
 function formatTime(index: number): string {
-  const base = 21 * 60 + 34 + index; // start 21:34, +1 min per message
+  const base = 18 * 60 + 34 + index; // start 18:34, +1 min per message
   const h = Math.floor(base / 60) % 24;
   const m = base % 60;
   return `${h}:${String(m).padStart(2, "0")}`;
@@ -19,76 +18,65 @@ export const ChatVideo: React.FC<ChatVideoProps> = ({
   header,
   appearMs,
   items,
+  typingWindows,
 }) => {
   const t = THEMES[theme];
 
   return (
-    <AbsoluteFill
-      style={{
-        background: `linear-gradient(180deg, ${t.bgGradientFrom} 0%, ${t.bgGradientTo} 100%)`,
-        display: "flex",
-        flexDirection: "column",
-      }}
-    >
-      {/* Telegram-style doodle wallpaper */}
+    <AbsoluteFill style={{ background: t.baseBg }}>
+      {/* doodle wallpaper (baked from the real Telegram pattern) */}
       <AbsoluteFill
         style={{
-          backgroundImage: doodleBackground(t.doodleColor, t.doodleOpacity),
-          backgroundRepeat: "repeat",
+          backgroundImage: `url(${staticFile(t.wallpaper)})`,
+          backgroundSize: "cover",
+          backgroundPosition: "center",
         }}
       />
 
-      <ChatHeader
-        name={header.name}
-        subtitle={header.subtitle}
-        avatarUrl={header.avatarUrl}
-        avatarColor={header.avatarColor}
-        theme={t}
-      />
+      <AbsoluteFill style={{ display: "flex", flexDirection: "column" }}>
+        <ChatHeader
+          name={header.name}
+          avatarUrl={header.avatarUrl}
+          avatarColor={header.avatarColor}
+          theme={t}
+          typingWindows={typingWindows}
+          backCount={header.backCount}
+          statusTime={header.statusTime}
+        />
 
-      {/* message viewport — bottom-anchored so new messages push older ones up */}
-      <div
-        style={{
-          flex: 1,
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "flex-end",
-          padding: "0 26px 36px 26px",
-          overflow: "hidden",
-        }}
-      >
-        {items.map((item, i) => {
-          const isFirstInGroup = i === 0 || items[i - 1].side !== item.side;
-          const isLastInGroup =
-            i === items.length - 1 || items[i + 1].side !== item.side;
-          return (
-            <Sequence key={`msg-${item.id}`} from={item.fromFrame} layout="none">
-              <MessageBubble
-                side={item.side}
-                text={item.text}
-                time={formatTime(i)}
-                theme={t}
-                appearMs={appearMs}
-                isFirstInGroup={isFirstInGroup}
-                isLastInGroup={isLastInGroup}
-              />
-            </Sequence>
-          );
-        })}
+        {/* message viewport — bottom-anchored so new messages push older up */}
+        <div
+          style={{
+            flex: 1,
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "flex-end",
+            padding: "0 26px 14px 26px",
+            overflow: "hidden",
+          }}
+        >
+          {items.map((item, i) => {
+            const isFirstInGroup = i === 0 || items[i - 1].side !== item.side;
+            const isLastInGroup =
+              i === items.length - 1 || items[i + 1].side !== item.side;
+            return (
+              <Sequence key={`msg-${item.id}`} from={item.fromFrame} layout="none">
+                <MessageBubble
+                  side={item.side}
+                  text={item.text}
+                  time={formatTime(i)}
+                  theme={t}
+                  appearMs={appearMs}
+                  isFirstInGroup={isFirstInGroup}
+                  isLastInGroup={isLastInGroup}
+                />
+              </Sequence>
+            );
+          })}
+        </div>
 
-        {items.map((item) =>
-          item.typingFromFrame !== null ? (
-            <Sequence
-              key={`typing-${item.id}`}
-              from={item.typingFromFrame}
-              durationInFrames={item.typingDurationFrames}
-              layout="none"
-            >
-              <TypingIndicator theme={t} />
-            </Sequence>
-          ) : null,
-        )}
-      </div>
+        <InputBar theme={t} />
+      </AbsoluteFill>
 
       {/* audio tracks (no visual output) */}
       {items.map((item) =>
